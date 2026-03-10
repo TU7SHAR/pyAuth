@@ -1,0 +1,8 @@
+body,
+html {
+  margin: 0;
+  font-family: monospace;
+  background-color: gray;
+  font-size: x-large;
+  font-weight: 100;
+}
