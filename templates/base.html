@@ -3,13 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flask App</title>
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}"
     />
-    {% block head %}{% endblock %}
   </head>
-  <body>
-    {% block body %}{% endblock %}
+  <body class="site-wrapper">
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      {% if session.get('user_id') %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+
+    <main class="content-area">{% block content %} {% endblock %}</main>
+
+    <footer>
+      <p>© 2026 Tushar's Flask Project | Drish Infotech</p>
+    </footer>
   </body>
 </html>
